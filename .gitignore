@@ -1,0 +1,24 @@
+# Virtual environments and tool caches
+.venv/
+.venv-verify/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build output
+dist/
+build/
+*.egg-info/
+
+# Generated results and test artifacts
+results/
+verify-results/
+tests/desktop/artifacts/
+tests/e2e/artifacts/
+
+# Node tooling for the browser E2E tests
+tests/e2e/node_modules/
+
+# User data and local settings
+*.dasos
+.DS_Store

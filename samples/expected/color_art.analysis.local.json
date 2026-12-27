@@ -1,0 +1,571 @@
+{
+  "format": "dasos-analysis",
+  "version": 1,
+  "source": {
+    "filename": "color_art.png",
+    "width_px": 400,
+    "height_px": 300,
+    "analysed_px": [
+      400,
+      300
+    ],
+    "target_width_mm": 60
+  },
+  "provider": {
+    "name": "local-cv",
+    "ai_connected": false,
+    "label": "Local image analysis (no AI model)"
+  },
+  "fabric": {
+    "profile": "cotton_stable",
+    "category": "stable",
+    "running_stitch_mm": 2.5
+  },
+  "palette": {
+    "name": "generic-planning",
+    "threads": [
+      {
+        "index": 0,
+        "name": "Black",
+        "hex": "#111111"
+      },
+      {
+        "index": 1,
+        "name": "White",
+        "hex": "#F5F5F0"
+      },
+      {
+        "index": 2,
+        "name": "Red",
+        "hex": "#C8102E"
+      },
+      {
+        "index": 3,
+        "name": "Yellow",
+        "hex": "#F2C200"
+      },
+      {
+        "index": 4,
+        "name": "Dark green",
+        "hex": "#1E6B3A"
+      },
+      {
+        "index": 5,
+        "name": "Light green",
+        "hex": "#7CC242"
+      },
+      {
+        "index": 6,
+        "name": "Navy",
+        "hex": "#1F3A5F"
+      },
+      {
+        "index": 7,
+        "name": "Sky blue",
+        "hex": "#4FA3E0"
+      },
+      {
+        "index": 8,
+        "name": "Orange",
+        "hex": "#F26B21"
+      },
+      {
+        "index": 9,
+        "name": "Purple",
+        "hex": "#5B2A86"
+      },
+      {
+        "index": 10,
+        "name": "Brown",
+        "hex": "#7A4A2A"
+      },
+      {
+        "index": 11,
+        "name": "Grey",
+        "hex": "#8A8F98"
+      },
+      {
+        "index": 12,
+        "name": "Skin",
+        "hex": "#E0AC89"
+      },
+      {
+        "index": 13,
+        "name": "Pink",
+        "hex": "#F4A7B9"
+      }
+    ],
+    "note": "Generic planning palette. Match to your own thread chart."
+  },
+  "background": {
+    "detected": true,
+    "hex": "#FFFFFF"
+  },
+  "colour_clusters": [
+    {
+      "hex": "#FFFFFF",
+      "pixel_share": 0.7266,
+      "background": true
+    },
+    {
+      "hex": "#C8102E",
+      "pixel_share": 0.1281,
+      "background": false
+    },
+    {
+      "hex": "#5FA83F",
+      "pixel_share": 0.0624,
+      "background": false
+    },
+    {
+      "hex": "#38833C",
+      "pixel_share": 0.0566,
+      "background": false
+    },
+    {
+      "hex": "#111111",
+      "pixel_share": 0.0136,
+      "background": false
+    },
+    {
+      "hex": "#F2C200",
+      "pixel_share": 0.0126,
+      "background": false
+    }
+  ],
+  "regions": [
+    {
+      "id": "r01",
+      "name": "Region 1",
+      "bbox_mm": [
+        6.0,
+        17.85,
+        27.0,
+        38.85
+      ],
+      "centroid_mm": [
+        16.5,
+        28.35
+      ],
+      "area_mm2": 345.89,
+      "width_mm": 21.0,
+      "length_mm": 21.0,
+      "colour": {
+        "hex": "#C8102E",
+        "thread": {
+          "index": 2,
+          "name": "Red",
+          "hex": "#C8102E"
+        },
+        "delta_e": 0.0,
+        "accurate": true
+      },
+      "recommendation": {
+        "stitch_type": "fill",
+        "status": "not_implemented",
+        "reason": "area 346 mm2 is too wide for satin; fill covers it",
+        "source": "local"
+      },
+      "angle": {
+        "deg": 0.0,
+        "source": "principal_axis"
+      },
+      "direction": {
+        "mode": "uniform",
+        "flow_samples": []
+      },
+      "density": {
+        "kind": "row_and_stitch",
+        "row_spacing_mm": 0.4,
+        "stitch_mm": 3.0,
+        "stitches_per_cm2": 83,
+        "label": "rows 0.4 mm apart, stitches 3.0 mm, about 83 per cm2"
+      },
+      "underlay": {
+        "required": true,
+        "type": "edge_run",
+        "reason": "fill needs an edge run underlay so its outline does not sink into the fabric"
+      },
+      "estimated_stitches": 288,
+      "flags": [],
+      "warnings": [
+        {
+          "code": "NOT_IMPLEMENTED",
+          "severity": "info",
+          "message": "fill stitching is not implemented yet; this region will not be sewn."
+        },
+        {
+          "code": "UNDERLAY_NOT_IMPLEMENTED",
+          "severity": "info",
+          "message": "edge run underlay recommended; underlay is not generated yet."
+        }
+      ],
+      "ai_notes": ""
+    },
+    {
+      "id": "r02",
+      "name": "Region 2",
+      "bbox_mm": [
+        46.95,
+        17.85,
+        57.0,
+        38.85
+      ],
+      "centroid_mm": [
+        51.19,
+        28.35
+      ],
+      "area_mm2": 168.52,
+      "width_mm": 6.6,
+      "length_mm": 19.05,
+      "colour": {
+        "hex": "#5FA83F",
+        "thread": {
+          "index": 5,
+          "name": "Light green",
+          "hex": "#7CC242"
+        },
+        "delta_e": 13.81,
+        "accurate": false
+      },
+      "recommendation": {
+        "stitch_type": "fill",
+        "status": "not_implemented",
+        "reason": "area 169 mm2 is too wide for satin; fill covers it; shading varies across the region, so a single thread cannot show it",
+        "source": "local"
+      },
+      "angle": {
+        "deg": -90.0,
+        "source": "principal_axis"
+      },
+      "direction": {
+        "mode": "uniform",
+        "flow_samples": [
+          {
+            "x_mm": 47.7,
+            "y_mm": 37.95,
+            "angle_deg": -86.8
+          },
+          {
+            "x_mm": 49.95,
+            "y_mm": 33.0,
+            "angle_deg": -90.0
+          },
+          {
+            "x_mm": 52.2,
+            "y_mm": 29.85,
+            "angle_deg": -90.0
+          },
+          {
+            "x_mm": 51.3,
+            "y_mm": 26.85,
+            "angle_deg": -90.0
+          },
+          {
+            "x_mm": 52.5,
+            "y_mm": 23.7,
+            "angle_deg": -90.0
+          },
+          {
+            "x_mm": 47.7,
+            "y_mm": 18.75,
+            "angle_deg": -93.2
+          }
+        ]
+      },
+      "density": {
+        "kind": "row_and_stitch",
+        "row_spacing_mm": 0.4,
+        "stitch_mm": 3.0,
+        "stitches_per_cm2": 83,
+        "label": "rows 0.4 mm apart, stitches 3.0 mm, about 83 per cm2"
+      },
+      "underlay": {
+        "required": true,
+        "type": "edge_run",
+        "reason": "fill needs an edge run underlay so its outline does not sink into the fabric"
+      },
+      "estimated_stitches": 140,
+      "flags": [
+        "gradient"
+      ],
+      "warnings": [
+        {
+          "code": "COLOUR_NOT_ACCURATE",
+          "severity": "warning",
+          "message": "closest thread is Light green (#7CC242); the difference (dE 13.8) is visible. Thread cannot show this exact colour."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATED",
+          "severity": "warning",
+          "message": "shading in this region is approximated with one thread; add threads or a second region to show it."
+        },
+        {
+          "code": "NOT_IMPLEMENTED",
+          "severity": "info",
+          "message": "fill stitching is not implemented yet; this region will not be sewn."
+        },
+        {
+          "code": "UNDERLAY_NOT_IMPLEMENTED",
+          "severity": "info",
+          "message": "edge run underlay recommended; underlay is not generated yet."
+        }
+      ],
+      "ai_notes": ""
+    },
+    {
+      "id": "r03",
+      "name": "Region 3",
+      "bbox_mm": [
+        37.5,
+        18.0,
+        46.8,
+        38.7
+      ],
+      "centroid_mm": [
+        42.91,
+        28.35
+      ],
+      "area_mm2": 152.84,
+      "width_mm": 6.3,
+      "length_mm": 19.65,
+      "colour": {
+        "hex": "#38833C",
+        "thread": {
+          "index": 4,
+          "name": "Dark green",
+          "hex": "#1E6B3A"
+        },
+        "delta_e": 13.85,
+        "accurate": false
+      },
+      "recommendation": {
+        "stitch_type": "satin",
+        "status": "not_implemented",
+        "reason": "elongated band 6.3 mm wide (ratio 2.1) suits satin; shading varies across the region, so a single thread cannot show it",
+        "source": "local"
+      },
+      "angle": {
+        "deg": -90.0,
+        "source": "principal_axis"
+      },
+      "direction": {
+        "mode": "uniform",
+        "flow_samples": [
+          {
+            "x_mm": 45.45,
+            "y_mm": 37.8,
+            "angle_deg": -103.6
+          },
+          {
+            "x_mm": 40.2,
+            "y_mm": 32.85,
+            "angle_deg": -90.0
+          },
+          {
+            "x_mm": 44.7,
+            "y_mm": 29.85,
+            "angle_deg": -90.0
+          },
+          {
+            "x_mm": 39.75,
+            "y_mm": 26.85,
+            "angle_deg": -90.0
+          },
+          {
+            "x_mm": 45.15,
+            "y_mm": 23.85,
+            "angle_deg": -90.0
+          },
+          {
+            "x_mm": 46.05,
+            "y_mm": 18.9,
+            "angle_deg": -88.7
+          }
+        ]
+      },
+      "density": {
+        "kind": "row_spacing",
+        "value_mm": 0.4,
+        "label": "row spacing 0.4 mm, two needles per row"
+      },
+      "underlay": {
+        "required": true,
+        "type": "center_run",
+        "reason": "satin columns need a centre run underlay to support the top stitches"
+      },
+      "estimated_stitches": 98,
+      "flags": [
+        "gradient"
+      ],
+      "warnings": [
+        {
+          "code": "COLOUR_NOT_ACCURATE",
+          "severity": "warning",
+          "message": "closest thread is Dark green (#1E6B3A); the difference (dE 13.9) is visible. Thread cannot show this exact colour."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATED",
+          "severity": "warning",
+          "message": "shading in this region is approximated with one thread; add threads or a second region to show it."
+        },
+        {
+          "code": "NOT_IMPLEMENTED",
+          "severity": "info",
+          "message": "satin stitching is not implemented yet; this region will not be sewn."
+        },
+        {
+          "code": "UNDERLAY_NOT_IMPLEMENTED",
+          "severity": "info",
+          "message": "center run underlay recommended; underlay is not generated yet."
+        }
+      ],
+      "ai_notes": ""
+    },
+    {
+      "id": "r04",
+      "name": "Region 4",
+      "bbox_mm": [
+        24.0,
+        2.85,
+        43.5,
+        14.85
+      ],
+      "centroid_mm": [
+        33.75,
+        8.85
+      ],
+      "area_mm2": 36.72,
+      "width_mm": 0.6,
+      "length_mm": 60.6,
+      "colour": {
+        "hex": "#111111",
+        "thread": {
+          "index": 0,
+          "name": "Black",
+          "hex": "#111111"
+        },
+        "delta_e": 0.0,
+        "accurate": true
+      },
+      "recommendation": {
+        "stitch_type": "running",
+        "status": "implemented",
+        "reason": "fine line 0.60 mm wide is narrower than the satin minimum 1.2 mm",
+        "source": "local"
+      },
+      "angle": {
+        "deg": null,
+        "source": "not_applicable"
+      },
+      "direction": {
+        "mode": "uniform",
+        "flow_samples": []
+      },
+      "density": {
+        "kind": "stitch_length",
+        "value_mm": 2.5,
+        "label": "stitch length 2.5 mm"
+      },
+      "underlay": {
+        "required": false,
+        "type": "none",
+        "reason": "no underlay needed"
+      },
+      "estimated_stitches": 24,
+      "flags": [],
+      "warnings": [],
+      "ai_notes": ""
+    },
+    {
+      "id": "r05",
+      "name": "Region 5",
+      "bbox_mm": [
+        46.2,
+        5.55,
+        52.8,
+        12.15
+      ],
+      "centroid_mm": [
+        49.5,
+        8.85
+      ],
+      "area_mm2": 34.13,
+      "width_mm": 6.61,
+      "length_mm": 6.61,
+      "colour": {
+        "hex": "#F2C200",
+        "thread": {
+          "index": 3,
+          "name": "Yellow",
+          "hex": "#F2C200"
+        },
+        "delta_e": 0.0,
+        "accurate": true
+      },
+      "recommendation": {
+        "stitch_type": "fill",
+        "status": "not_implemented",
+        "reason": "area 34 mm2 is too wide for satin; fill covers it",
+        "source": "local"
+      },
+      "angle": {
+        "deg": 0.0,
+        "source": "principal_axis"
+      },
+      "direction": {
+        "mode": "uniform",
+        "flow_samples": []
+      },
+      "density": {
+        "kind": "row_and_stitch",
+        "row_spacing_mm": 0.4,
+        "stitch_mm": 3.0,
+        "stitches_per_cm2": 83,
+        "label": "rows 0.4 mm apart, stitches 3.0 mm, about 83 per cm2"
+      },
+      "underlay": {
+        "required": true,
+        "type": "edge_run",
+        "reason": "fill needs an edge run underlay so its outline does not sink into the fabric"
+      },
+      "estimated_stitches": 28,
+      "flags": [],
+      "warnings": [
+        {
+          "code": "NOT_IMPLEMENTED",
+          "severity": "info",
+          "message": "fill stitching is not implemented yet; this region will not be sewn."
+        },
+        {
+          "code": "UNDERLAY_NOT_IMPLEMENTED",
+          "severity": "info",
+          "message": "edge run underlay recommended; underlay is not generated yet."
+        }
+      ],
+      "ai_notes": ""
+    }
+  ],
+  "summary": {
+    "design_width_mm": 60.0,
+    "design_height_mm": 45.0,
+    "region_count": 5,
+    "implemented_regions": 1,
+    "not_implemented_regions": 4,
+    "estimated_stitches_total": 578,
+    "estimated_stitches_implemented": 24,
+    "stitch_types_recommended": [
+      "fill",
+      "running",
+      "satin"
+    ]
+  },
+  "observations": [],
+  "warnings": [
+    {
+      "code": "GRADIENTS_PRESENT",
+      "severity": "warning",
+      "message": "Some regions have shading. A limited thread palette approximates gradients; the preview shows the approximation, not the original."
+    }
+  ]
+}

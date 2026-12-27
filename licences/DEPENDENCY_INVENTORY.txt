@@ -1,0 +1,20 @@
+DEPENDENCY INVENTORY (generated from installed metadata)
+Python 3.12.3 on Linux x86_64
+Regenerate on the Windows build machine before release: python packaging/inventory.py
+
+SHIPPED IN THE APPLICATION BUNDLE
+  PySide6              6.12.1       LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  shiboken6            6.12.1       LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  PySide6-Essentials   6.12.1       LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  PySide6-Addons       6.12.1       LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  numpy                2.5.5        BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+  scipy                1.18.1       (see classifiers)
+                                    classifier: OSI Approved :: BSD License
+  scikit-image         0.26.0       (see classifiers)
+                                    classifier: OSI Approved :: BSD License
+  Pillow               13.0.0       MIT-CMU
+
+BUILD AND TEST TOOLS (not shipped)
+  pyinstaller          6.22.3       GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)
+  pytest               9.2.0        MIT
+  PyYAML               6.0.5        MIT

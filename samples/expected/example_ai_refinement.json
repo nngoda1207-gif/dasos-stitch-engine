@@ -1,0 +1,23 @@
+{
+  "_note": "FORMAT EXAMPLE ONLY. This shows the structure a vision model must return; it is not model output.",
+  "regions": [
+    {
+      "id": "r01",
+      "name": "Rose petal",
+      "stitch_type": "fill",
+      "angle_deg": 20,
+      "notes": "Flat colour; fill rows follow the petal's long axis."
+    },
+    {
+      "id": "r02",
+      "name": "Leaf (left shade)",
+      "stitch_type": "satin",
+      "angle_deg": -80,
+      "notes": "Shading runs horizontally across the leaf; one thread cannot show it."
+    }
+  ],
+  "observations": [
+    "The leaf gradient is approximated by two greens.",
+    "The black outline is fine enough for running stitch."
+  ]
+}

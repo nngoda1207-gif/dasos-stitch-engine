@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DASOS Stitch Engine: Visual Preview</title>
+  <link rel="stylesheet" href="/static/classic/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">DASOS <span>Stitch Engine</span></div>
+  <div class="pill" id="enginePill">engine: connecting…</div>
+  <div class="spacer"></div>
+  <div class="status" id="statusMsg">Import a PNG or JPG to begin.</div>
+</header>
+
+<main class="layout">
+  <aside class="panel left">
+    <h2>Artwork</h2>
+    <label class="btn file-btn">Import PNG / JPG…
+      <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
+    </label>
+    <p class="hint" id="fileName">No file yet. You can also drop a PNG or JPG onto the canvas.</p>
+
+    <h2>Digitizing settings</h2>
+    <label>Design width (mm)
+      <input type="number" id="widthMm" value="60" min="1" max="300" step="1">
+    </label>
+    <label>Ink threshold (0 to 255)
+      <input type="number" id="threshold" value="128" min="0" max="255" step="1">
+    </label>
+    <label>Fabric profile
+      <select id="profile"></select>
+    </label>
+    <p class="hint" id="profileNote"></p>
+    <label>Stitch length override (mm)
+      <input type="number" id="stitchMm" placeholder="from profile" min="0.2" max="12.1" step="0.1">
+    </label>
+    <button class="btn primary" id="generateBtn" disabled>Generate Stitches</button>
+
+    <h2>Legend</h2>
+    <ul class="legend">
+      <li><i class="sw stitch"></i>Stitch (sewn)</li>
+      <li><i class="sw jump"></i>Jump (needle up, no sewing)</li>
+      <li><i class="sw start"></i>Start point of a run</li>
+      <li><i class="sw end"></i>End point (thread trim)</li>
+      <li><i class="sw dir"></i>Stitch direction</li>
+      <li><i class="sw frame"></i>Artwork frame</li>
+    </ul>
+  </aside>
+
+  <section class="center">
+    <div class="toolbar">
+      <div class="seg">
+        <button id="modeArt" class="active">Original artwork</button>
+        <button id="modeStitch">Stitch preview</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="showArt" checked> Show artwork</label>
+      <label class="chk"><input type="checkbox" id="showHoop" checked> Show hoop</label>
+      <div class="spacer"></div>
+      <button class="btn small" id="zoomOut" title="Zoom out">&minus;</button>
+      <span class="zoomlabel" id="zoomLabel">100%</span>
+      <button class="btn small" id="zoomIn" title="Zoom in">+</button>
+      <button class="btn small" id="fitBtn" title="Fit design to screen">Fit to screen</button>
+    </div>
+
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="canvas"></canvas>
+      <div class="cursor" id="cursorReadout"></div>
+      <div class="dropzone" id="dropHint">Drop PNG or JPG here</div>
+    </div>
+
+    <div class="simbar">
+      <button class="btn small" id="playBtn" disabled>&#9654; Play</button>
+      <button class="btn small" id="pauseBtn" disabled>&#10074;&#10074; Pause</button>
+      <button class="btn small" id="resetBtn" disabled>&#8634; Reset</button>
+      <label class="speed">Speed
+        <input type="range" id="speed" min="5" max="400" step="5" value="60">
+        <span id="speedLabel">60 pts/s</span>
+      </label>
+      <input type="range" id="scrub" min="0" max="0" value="0" disabled title="Scrub through the sewing order">
+      <span class="counter" id="simCounter">0 / 0 stitches</span>
+    </div>
+  </section>
+
+  <aside class="panel right">
+    <h2>Properties</h2>
+    <dl class="props" id="props"><dt>Status</dt><dd>No design yet</dd></dl>
+    <h2>Objects</h2>
+    <div class="list" id="objects"><p class="hint">Generate stitches to see the traced objects.</p></div>
+    <h2>Validation</h2>
+    <div class="list" id="violations"><p class="hint">Nothing checked yet.</p></div>
+    <button class="btn" id="downloadBtn" disabled>Download pattern JSON</button>
+    <p class="hint">This is the engine's internal Pattern. It is not a machine file. DST export is not built yet.</p>
+  </aside>
+</main>
+
+<script src="/static/classic/app.js"></script>
+</body>
+</html>

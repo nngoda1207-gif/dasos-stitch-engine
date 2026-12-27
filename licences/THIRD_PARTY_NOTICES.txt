@@ -1,0 +1,43 @@
+THIRD-PARTY NOTICES
+===================
+
+Versions and licence fields come from the installed package metadata recorded in
+DEPENDENCY_INVENTORY.txt. Regenerate that file on the build machine before each release.
+
+SHIPPED IN THE WINDOWS APPLICATION BUNDLE
+
+PySide6 6.12.1 and shiboken6 6.12.1 (Qt for Python)
+  Licence used: GNU LGPL version 3 (LGPL-3.0-only), one of the offered options
+  (LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only). See LGPL-3.0.txt and GPL-3.0.txt.
+  Qt libraries bundled with PySide6 are distributed as separate DLL files.
+
+Python runtime (bundled by PyInstaller)
+  Licence: Python Software Foundation License. Confirm the bundled runtime's licence text from
+  the Python release used for the build.
+
+NumPy 2.5.5
+  Licence expression from metadata: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0.
+  Copyright notices are reproduced in the package's own licence files.
+
+SciPy 1.18.1
+  Licence: BSD-3-Clause (classifier from metadata). Copyright notices are in the package's LICENSE file.
+
+scikit-image 0.26.0
+  Licence: BSD-3-Clause (classifier from metadata). Copyright notices are in the package's LICENSE file.
+
+Pillow 13.0.0
+  Licence: MIT-CMU (HPND-style permissive licence), from metadata.
+
+BUILD TOOL (not shipped as part of the application, but its bootloader is included in the bundle)
+
+PyInstaller 6.22.3
+  Licence: GPL-2.0-or-later with a special exception that permits distributing applications built
+  with PyInstaller under any licence, including commercial ones. The bootloader is included in the
+  bundle under this exception.
+
+TEST-ONLY TOOLS (not shipped)
+  pytest 9.2.0 (MIT); PyYAML 6.0.5 (MIT); Node.js; Puppeteer and @sparticuz/chromium (test tooling).
+
+NOT USED AND NOT INCLUDED
+  Ink/Stitch (GPL) code. Thread-chart databases (proprietary). pyembroidery (planned as a
+  test-only reference in a later phase; not in this build).

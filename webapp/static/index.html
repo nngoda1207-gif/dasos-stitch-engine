@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1217">
+  <title>DASOS Digitizer</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">DASOS <span>Digitizer</span></div>
+  <div class="pill" id="aiPill">AI: checking…</div>
+</header>
+
+<main class="app">
+  <section class="stage">
+    <div class="stage-bar">
+      <div class="seg" id="viewSeg" role="group" aria-label="Canvas view">
+        <button data-view="original" class="on">Original</button>
+        <button data-view="look">Thread look</button>
+        <button data-view="stitches">Stitches</button>
+      </div>
+      <div class="stage-tools">
+        <button class="ico" id="fitBtn" title="Fit to screen">Fit</button>
+        <button class="ico" id="zoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <button class="ico" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="canvas" aria-label="Design canvas"></canvas>
+      <div class="empty" id="emptyHint">Step 1: upload a PNG or JPG to begin.</div>
+      <div class="legend-float" id="legendFloat" hidden>
+        <span><i class="sw stitch"></i>Stitch</span>
+        <span><i class="sw jump"></i>Jump</span>
+        <span><i class="dot start"></i>Start</span>
+        <span><i class="sq end"></i>End</span>
+        <span><i class="arr"></i>Direction</span>
+      </div>
+    </div>
+    <div class="toggles">
+      <label class="chk"><input type="checkbox" id="showArt" checked> Artwork</label>
+      <label class="chk"><input type="checkbox" id="showHoop" checked> Hoop</label>
+      <label class="chk"><input type="checkbox" id="showArrows" checked> Direction arrows</label>
+    </div>
+  </section>
+
+  <section class="panel" id="panel">
+    <!-- 1. UPLOAD -->
+    <div class="step" id="step-upload" data-step="upload">
+      <h2>1. Upload image</h2>
+      <label class="upload-btn" for="fileInput">
+        <span>Choose PNG or JPG</span>
+        <small>Tap to pick a file from your phone</small>
+      </label>
+      <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
+      <p class="muted" id="fileInfo">No image yet.</p>
+      <div class="thumb" id="thumb" hidden><img id="thumbImg" alt="Uploaded artwork"></div>
+      <button class="btn primary" id="toAi" disabled>Next: AI Digitize</button>
+    </div>
+
+    <!-- 2. AI DIGITIZE -->
+    <div class="step" id="step-ai" data-step="ai" hidden>
+      <h2>2. AI Digitize</h2>
+      <button class="btn ai-btn" id="aiBtn" disabled>AI DIGITIZE</button>
+      <p class="muted small">Creates a plan: regions, thread colours, stitch types, directions and estimates. Nothing is sewn until you apply it.</p>
+
+      <div class="notice" id="aiNotice" hidden>
+        <strong>AI analysis is not connected yet.</strong>
+        <p id="aiNoticeText"></p>
+        <button class="btn" id="useLocal">Use local image analysis instead (no AI model)</button>
+      </div>
+
+      <div class="results" id="results" hidden>
+        <div class="provider-line" id="providerLine"></div>
+        <div class="compare">
+          <figure><img id="cmpOriginal" alt="Original artwork"><figcaption>Original</figcaption></figure>
+          <figure><img id="cmpLook" alt="Embroidery interpretation"><figcaption>Embroidery look</figcaption></figure>
+        </div>
+        <h3>Thread palette used</h3>
+        <div class="swatches" id="swatches"></div>
+        <h3>Design</h3>
+        <dl class="facts" id="facts"></dl>
+        <h3>Detected regions</h3>
+        <div class="list" id="regionList"></div>
+        <h3>Warnings</h3>
+        <div class="list" id="analysisWarnings"></div>
+        <button class="btn primary big" id="applyAi">Apply AI Suggestions</button>
+        <p class="muted small">Applying generates stitches only for regions whose stitch type is implemented (running stitch today).</p>
+      </div>
+
+      <details class="advanced">
+        <summary>Advanced settings</summary>
+        <label>Design width (mm)
+          <input type="number" id="widthMm" value="60" min="1" max="300" step="1">
+        </label>
+        <label>Number of colours to find: <span id="kLabel">6</span>
+          <input type="range" id="kColors" min="1" max="12" value="6">
+        </label>
+        <label>Fabric
+          <select id="profile"></select>
+        </label>
+        <p class="muted small" id="profileNote"></p>
+        <h3>Thread palette</h3>
+        <p class="muted small">Untick threads you do not have. Regions are matched only to ticked threads.</p>
+        <div class="threads" id="threadPick"></div>
+      </details>
+    </div>
+
+    <!-- 3. PREVIEW -->
+    <div class="step" id="step-preview" data-step="preview" hidden>
+      <h2>3. Preview</h2>
+      <p class="muted" id="previewInfo">Apply AI suggestions to see the stitches.</p>
+      <div class="sim" id="simBar">
+        <button class="btn" id="playBtn" disabled>&#9654; Play</button>
+        <button class="btn" id="pauseBtn" disabled>&#10074;&#10074; Pause</button>
+        <button class="btn" id="resetBtn" disabled>&#8634; Reset</button>
+      </div>
+      <label class="range">Speed <span id="speedLabel">60</span> points/s
+        <input type="range" id="speed" min="5" max="400" step="5" value="60">
+      </label>
+      <input type="range" id="scrub" min="0" max="0" value="0" disabled aria-label="Scrub through sewing order">
+      <p class="counter" id="simCounter">0 / 0 stitches</p>
+    </div>
+
+    <!-- 4. EDIT DESIGN -->
+    <div class="step" id="step-edit" data-step="edit" hidden>
+      <h2>4. Edit design</h2>
+      <p class="muted small">Change a region's thread, stitch type or direction. The direction preview shows where rows would run. Then update the stitches.</p>
+      <div class="list" id="editList"><p class="muted">Analyse an image first.</p></div>
+      <button class="btn primary" id="updateStitches" disabled>Update stitches</button>
+    </div>
+
+    <!-- 5. EXPORT -->
+    <div class="step" id="step-export" data-step="export" hidden>
+      <h2>5. Export</h2>
+      <dl class="facts" id="exportFacts"><dt>Status</dt><dd>Nothing to export yet</dd></dl>
+      <h3>Warnings</h3>
+      <div class="list" id="exportWarnings"></div>
+      <button class="btn primary" id="dlPattern" disabled>Download stitch pattern (JSON)</button>
+      <button class="btn" id="dlPlan" disabled>Download analysis plan (JSON)</button>
+      <button class="btn" disabled title="Not built yet">Export DST (machine file): not built yet</button>
+      <p class="muted small">The JSON pattern is the engine's internal format, not a machine file. DST export is the next engine phase.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="steps" id="stepNav" aria-label="Workflow">
+  <button data-go="upload"><b>1</b>Upload</button>
+  <button data-go="ai"><b>2</b>AI Digitize</button>
+  <button data-go="preview"><b>3</b>Preview</button>
+  <button data-go="edit"><b>4</b>Edit</button>
+  <button data-go="export"><b>5</b>Export</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

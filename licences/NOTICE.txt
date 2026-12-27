@@ -1,0 +1,29 @@
+DASOS DIGITIZER: LICENCE AND NOTICE SUMMARY
+===========================================
+
+Status: PROVISIONAL. This file describes how third-party components are used. It is not legal
+advice and does not grant rights for commercial distribution. Distribution terms are pending
+independent review. The product owner has not yet made any licensing commitment.
+
+1. QT FOR PYTHON (PySide6, shiboken6) AND THE QT LIBRARIES
+   DASOS Digitizer uses PySide6 and shiboken6 under the GNU Lesser General Public License,
+   version 3 (LGPL-3.0). The PySide6 distribution is offered under the alternative licence set
+   "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only". The LGPL option is the one chosen.
+   - The Qt and PySide6 shared libraries are shipped as separate files in the application folder,
+     so that they can be replaced by a user. They are not compiled into DASOS.exe.
+   - The full LGPL-3.0 text is in LGPL-3.0.txt. The GPL-3.0 text, which the LGPL incorporates by
+     reference, is in GPL-3.0.txt.
+   - The versions shipped are listed in DEPENDENCY_INVENTORY.txt.
+   - Source for the exact Qt and PySide6 versions shipped: obtain from the upstream projects
+     (https://www.qt.io and https://pyside.org) at the versions in DEPENDENCY_INVENTORY.txt.
+     Confirm the current source-offer terms before any release.
+
+2. OTHER THIRD-PARTY COMPONENTS
+   See THIRD_PARTY_NOTICES.txt for the licence of each component and its copyright notices.
+
+3. NOT INCLUDED
+   No thread-chart data, no proprietary fonts, no third-party embroidery code.
+
+4. DASOS CODE
+   Engine, analysis, desktop and tool code written for DASOS Digitizer is copyright its authors.
+   Its licence terms are set by the product owner and are not yet final.

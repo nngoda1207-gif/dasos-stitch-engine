@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dasos-stitch-engine"
+version = "0.3.0"
+description = "Independent embroidery digitizing engine (Phase 0: running-stitch vertical slice)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "Pillow>=10.0",
+    "scipy>=1.11",
+    "scikit-image>=0.22",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+desktop = ["PySide6>=6.7"]
+packaging = ["pyinstaller>=6.0"]
+
+[project.scripts]
+dasos-engine = "dasos_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

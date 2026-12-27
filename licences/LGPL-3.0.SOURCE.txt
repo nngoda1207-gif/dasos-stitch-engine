@@ -1,0 +1,17 @@
+Source of licences/LGPL-3.0.txt and licences/GPL-3.0.txt
+
+LGPL-3.0.txt
+  Copy: https://raw.githubusercontent.com/qt/qtbase/dev/LICENSES/LGPL-3.0-only.txt
+  Size: 7651 bytes
+  SHA-256: da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768
+  Cross-check: the SPDX licence list text (https://raw.githubusercontent.com/spdx/license-list-data/main/text/LGPL-3.0-only.txt)
+  contains this text verbatim (compared after normalising whitespace).
+  Not yet compared: the FSF's own copy at https://www.gnu.org/licenses/lgpl-3.0.txt. The build
+  environment could not reach gnu.org. Compare against it before the first commercial release.
+
+GPL-3.0.txt (referenced by the LGPL, which incorporates GPL version 3 by reference)
+  Copy: https://raw.githubusercontent.com/qt/qtbase/dev/LICENSES/GPL-3.0-only.txt
+  Size: 35147 bytes
+  SHA-256: 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+
+These copies are unmodified. Do not edit them.

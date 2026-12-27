@@ -1,0 +1,13 @@
+{
+  "name": "dasos-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser end-to-end tests for the DASOS browser preview. Test tooling only; not shipped.",
+  "scripts": {
+    "test": "node phase1_preview.mjs && node phase2_flow.mjs"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "^138.0.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}

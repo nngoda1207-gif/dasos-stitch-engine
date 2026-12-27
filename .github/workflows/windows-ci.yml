@@ -141,10 +141,11 @@ jobs:
           }
           Write-Host "Qt6 DLLs as separate files: $qtDlls"
           $log = Join-Path $env:RUNNER_TEMP "smoke-installed.txt"
-          & $exe --smoke --smoke-log $log
-          if ($LASTEXITCODE -ne 0) { throw "Installed application smoke check failed (exit $LASTEXITCODE)" }
+          $app = Start-Process -FilePath $exe -ArgumentList @("--smoke", "--smoke-log", $log) -Wait -PassThru
+          if (-not (Test-Path $log)) { throw "Installed application did not produce a smoke log (process exit $($app.ExitCode))" }
           $line = Get-Content $log -First 1
-          if (-not $line.StartsWith("SMOKE OK")) { throw "Unexpected smoke result: $line" }
+          if (-not $line.StartsWith("SMOKE OK")) { throw "Unexpected smoke result: $line (process exit $($app.ExitCode))" }
+          if ($null -ne $app.ExitCode -and $app.ExitCode -ne 0) { throw "Installed application exited with $($app.ExitCode)" }
           Write-Host $line
           Copy-Item $log results\smoke-installed.txt
           $uninstaller = Join-Path $target "unins000.exe"

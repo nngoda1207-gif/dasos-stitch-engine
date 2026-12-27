@@ -3,8 +3,6 @@ name: Import Phase 3 source
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/import-phase3.yml"
   workflow_dispatch:
 
 permissions:

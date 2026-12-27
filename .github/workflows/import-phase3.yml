@@ -1,0 +1,79 @@
+name: Import Phase 3 source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-phase3.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract the verified Phase 3 source from the committed handoff archive
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, tempfile, zipfile, shutil
+
+          repo = pathlib.Path.cwd()
+          wrapper = repo / "files.zip"
+          if not wrapper.is_file():
+              raise SystemExit("Expected files.zip at repository root")
+
+          with tempfile.TemporaryDirectory() as td:
+              temp = pathlib.Path(td)
+              with zipfile.ZipFile(wrapper) as outer:
+                  candidates = [n for n in outer.namelist()
+                                if n.endswith("dasos_stitch_engine_phase3_final_v2.zip")]
+                  if len(candidates) != 1:
+                      raise SystemExit(f"Expected exactly one Phase 3 source ZIP, found: {candidates}")
+                  inner_path = temp / "phase3.zip"
+                  inner_path.write_bytes(outer.read(candidates[0]))
+
+              with zipfile.ZipFile(inner_path) as inner:
+                  bad = inner.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt member in source archive: {bad}")
+                  roots = {p.split("/", 1)[0] for p in inner.namelist() if "/" in p}
+                  if roots != {"dasos_stitch_engine"}:
+                      raise SystemExit(f"Unexpected source archive roots: {sorted(roots)}")
+                  source = temp / "source"
+                  inner.extractall(source)
+
+              source_root = source / "dasos_stitch_engine"
+              if not (source_root / "pyproject.toml").is_file():
+                  raise SystemExit("pyproject.toml missing from extracted source")
+              if not (source_root / ".github/workflows/windows-ci.yml").is_file():
+                  raise SystemExit("Windows CI workflow missing from extracted source")
+
+              copied = 0
+              for item in source_root.rglob("*"):
+                  rel = item.relative_to(source_root)
+                  if rel.parts[0] in {".git", "_.git"}:
+                      continue
+                  dest = repo / rel
+                  if item.is_dir():
+                      dest.mkdir(parents=True, exist_ok=True)
+                  elif item.is_file():
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(item, dest)
+                      copied += 1
+              print(f"Imported {copied} project files at repository root.")
+          PY
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!files.zip'
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Import verified DASOS Stitch Engine Phase 3 source"
+            git push
+          fi

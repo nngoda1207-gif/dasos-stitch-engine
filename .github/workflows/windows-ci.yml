@@ -1,0 +1,167 @@
+# Windows CI for DASOS Digitizer.
+#
+# IMPORTANT: GitHub-hosted Windows runners are Windows Server images (windows-2022, windows-2025).
+# They are the closest automated option. They are NOT Windows 10 22H2 or Windows 11 client
+# installations. Client-edition coverage needs a self-hosted Windows runner; see packaging/README.md.
+name: Windows CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests-windows:
+    name: Tests on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,desktop]"
+      - name: Create results folder
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path results | Out-Null
+      - name: Engine and browser-server tests (original 127)
+        run: python -m pytest tests/unit tests/integration tests/analysis tests/webapp -q --junitxml=results/original.xml
+      - name: Desktop tests (core, window, scenario, packaging)
+        run: python -m pytest tests/desktop -q --junitxml=results/desktop.xml
+      - name: Headless application smoke check
+        run: python -m dasos_desktop --smoke --smoke-log results/smoke.txt
+      - name: Collect environment
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path results | Out-Null
+          python -c "import platform, sys; print('os:', platform.platform()); print('python:', sys.version)" | Out-File -Encoding utf8 results/environment.txt
+      - name: Upload results and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.os }}
+          path: |
+            results/
+            tests/desktop/artifacts/
+          if-no-files-found: warn
+
+  e2e-browser:
+    name: Browser preview end-to-end (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          cd tests/e2e && npm ci
+      - name: Run both E2E suites on a fresh server
+        run: python tests/e2e/run_e2e.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: tests/e2e/artifacts/
+          if-no-files-found: warn
+
+  package-windows:
+    name: Package and installer (Windows)
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    needs: [tests-windows]
+    runs-on: windows-2022
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,desktop,packaging]"
+      - name: Create output folder
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path results | Out-Null
+      - name: Licence check (all required licence files present; LGPL text verified)
+        run: python packaging/check_licences.py
+      - name: PyInstaller one-folder build
+        run: pyinstaller packaging\dasos.spec --noconfirm
+      - name: Smoke check of the packaged application
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: dist\DASOS\DASOS.exe --smoke --smoke-log dist\smoke-packaged.txt
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Build installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\installer.iss'
+      - name: Installer smoke test (silent install, verify, run, uninstall)
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $ErrorActionPreference = "Stop"
+          $setup = Get-ChildItem dist\installer\*.exe | Select-Object -First 1
+          if (-not $setup) { throw "No installer was produced" }
+          Write-Host "Installer: $($setup.Name)  SHA-256: $((Get-FileHash $setup.FullName -Algorithm SHA256).Hash)"
+          $target = Join-Path $env:RUNNER_TEMP "DASOS-install-test"
+          if (Test-Path $target) { Remove-Item -Recurse -Force $target }
+          $p = Start-Process -FilePath $setup.FullName -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=$target") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer exited with $($p.ExitCode)" }
+          $exe = Join-Path $target "DASOS.exe"
+          if (-not (Test-Path $exe)) { throw "DASOS.exe missing after install" }
+          $qtDlls = @(Get-ChildItem -Recurse -Path $target -Filter "Qt6*.dll").Count
+          if ($qtDlls -lt 1) { throw "No Qt6 DLLs found: the LGPL layout requires them as separate files" }
+          foreach ($f in @("licences\NOTICE.txt", "licences\LGPL-3.0.txt", "licences\GPL-3.0.txt", "licences\THIRD_PARTY_NOTICES.txt", "licences\DEPENDENCY_INVENTORY.txt")) {
+            if (-not (Test-Path (Join-Path $target $f))) { throw "Licence file missing after install: $f" }
+          }
+          Write-Host "Qt6 DLLs as separate files: $qtDlls"
+          $log = Join-Path $env:RUNNER_TEMP "smoke-installed.txt"
+          & $exe --smoke --smoke-log $log
+          if ($LASTEXITCODE -ne 0) { throw "Installed application smoke check failed (exit $LASTEXITCODE)" }
+          $line = Get-Content $log -First 1
+          if (-not $line.StartsWith("SMOKE OK")) { throw "Unexpected smoke result: $line" }
+          Write-Host $line
+          Copy-Item $log results\smoke-installed.txt
+          $uninstaller = Join-Path $target "unins000.exe"
+          $u = Start-Process -FilePath $uninstaller -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART") -Wait -PassThru
+          if ($u.ExitCode -ne 0) { throw "Uninstaller exited with $($u.ExitCode)" }
+          if (Test-Path $exe) { throw "DASOS.exe still present after uninstall" }
+          Write-Host "Installer smoke test PASSED"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DASOS-Digitizer-installer
+          path: dist/installer/*.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packaging-results
+          path: |
+            results/
+            dist/smoke-packaged.txt
+          if-no-files-found: warn
